@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de" class="sch">
+<head>
+<meta charset="utf-8">
+<title>Schulplaner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..110,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Schulplaner">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <form class="quick" data-f="quick" autocomplete="off">
+      <label class="vh" for="q">Schnell eintragen</label>
+      <input id="q" name="q" type="text" placeholder="Schnell eintragen, z. B. Wasser 500" enterkeyhint="done" aria-describedby="qh">
+      <button class="ic" type="button" id="mic" data-a="mic" aria-label="Einsprechen" hidden></button>
+      <button class="ic" type="submit" aria-label="Eintragen" id="qgo"></button>
+      <div id="qh" class="qh" aria-live="polite" hidden></div>
+    </form>
+    <span class="sync" id="sync" role="status">Lädt …</span>
+    <button class="ic" data-a="full" id="full" aria-label="Vollbild"></button>
+    <a class="ic" href="#daten" id="gear" aria-label="Daten und Einstellungen"></a>
+  </header>
+  <div class="shell"><nav class="rail" id="rail" aria-label="Bereiche"></nav><main id="main" tabindex="-1"></main></div>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<form id="gate" style="position:fixed;inset:0;z-index:99;background:#12151b;color:#eef;display:flex;flex-direction:column;gap:12px;justify-content:center;padding:28px;font:17px system-ui">
+  <h1 style="margin:0">Schulplaner</h1>
+  <label for="pw">Passwort</label>
+  <input id="pw" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" style="font:inherit;padding:12px;border-radius:10px;border:1px solid #456;background:#000;color:#fff">
+  <button style="font:inherit;padding:12px;border-radius:10px;border:0;background:#6fb0ff;color:#000">Öffnen</button>
+  <p id="gerr" role="alert"></p>
+</form>
+<script src="gate.js"></script>
+</body>
+</html>
