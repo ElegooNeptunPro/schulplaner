@@ -152,7 +152,7 @@ html.sch #tip,html.sch #toast{background:#2a3340;border:0}
 .ask{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 14px 12px 18px;border-radius:14px;background:var(--pan);margin-bottom:16px}.ask p{flex:1 1 260px}
 .nil{display:grid;justify-items:center;gap:6px;padding:56px 20px;text-align:center;color:var(--mut)}.nil .i{width:52px;height:52px;color:var(--sec)}.nil b{font-size:21px;color:var(--ink)}
 /* Stundenplan */
-.chg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chg li{padding:7px 14px;border-radius:10px;background:#4a3d12;color:#ffe9a3}.chg li.aus{background:#4d2422;color:#ffc9c4}.chg b{margin-right:4px}
+
 .sb.fill>.tt{flex:1 0 auto}.tt{display:flex;flex-direction:column;min-height:calc(var(--min) + 64px)}.th,.ta,.tg{display:grid;grid-template-columns:50px repeat(var(--n),minmax(0,1fr));gap:0 8px}
 .th button{display:flex;gap:8px;align-items:baseline;justify-content:center;min-height:48px;padding:8px 0;border:0;background:none;color:var(--mut);cursor:default}.th b{font-size:18px;font-weight:600}.th span{font-size:18px}.th .td b{color:var(--ink)}.th .td span{padding:0 9px;border-radius:14px;background:var(--sec);color:var(--dk);font-weight:700}
 .ta{padding-bottom:8px}.ta button{display:block;width:100%;min-height:44px;padding:5px 10px;border:0;border-radius:9px;background:var(--k);color:var(--dk);font-weight:600;font-size:15px;line-height:1.2;text-align:left;cursor:pointer}
@@ -274,6 +274,21 @@ html.sch:has(.shp) #toast{pointer-events:none;left:calc((100vw - 480px)/2);max-w
 .fzr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;min-height:44px}
 
 .lad{padding:24px}@media(max-width:760px){.sb>header{padding-left:2px}.sb.fill>header>.row,.sb>header>.row:has(.b+.b){margin-left:0}}#toast .b{flex:none}
+
+.hl .fk .tx{font-style:normal;margin-left:8px;color:#5fd79a;font-size:.85em;white-space:nowrap}
+/* Vertretungsplan: Geändertes leuchtet rot, Ausfall neonrot mit Strich von links unten nach rechts oben */
+html.sch{--rot:#ff3148;--aus:#ff2443}
+.tb u,.tb b.vneu,.vneu,.fachn .tx b,.sn .sm2.fach b,.sn .sm2:is(.raum,.vtr,.hinw) span{color:var(--rot);font-weight:700;text-shadow:0 0 5px rgba(255,36,67,.8),0 0 16px rgba(255,36,67,.75)}
+.tb:is(.vtr,.raum,.fach,.hinw){background:color-mix(in srgb,var(--k) 11%,#14181f);background-clip:padding-box}
+.tb.vtr em,.tb.raum em,.tb.fach em,.tb.hinw em{background:rgba(255,107,97,.17);color:#ffb3ad}
+.tb.aus{background:color-mix(in srgb,var(--aus) 9%,#171b22);background-clip:padding-box}
+.tb.aus b,.vweg,.li.ausf .tx b,.sn .sm2.aus b{text-decoration:none;color:var(--aus);font-weight:700;text-shadow:0 0 5px rgba(255,36,67,.8),0 0 16px rgba(255,36,67,.75)}
+.tb.aus em{background:var(--aus);color:#fff;box-shadow:0 0 12px rgba(255,36,67,.7)}.tb.aus::before,.sn .sm2.aus::before{background:var(--aus);box-shadow:0 0 9px var(--aus)}
+.tb.aus::after,.sn .sm2.aus::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 9px),rgba(255,36,67,.28) calc(50% - 2.5px),var(--aus) calc(50% - 1.5px),var(--aus) calc(50% + 1.5px),rgba(255,36,67,.28) calc(50% + 2.5px),transparent calc(50% + 9px))}
+.sn .sm2.aus{overflow:hidden}
+.row.fk0{margin:14px 0 6px}.fk0+.mut{margin:0 0 4px}#kbg{margin-top:14px}.fl li:not(:has(.hb,.ix)){padding-top:10px;padding-bottom:10px}
+#afk ol+.mut{margin:14px 0 8px}
+.ta .prf small{color:#fff}
 
 /* Web-App: ohne Claude-Funktionen */
 [data-t="imp"],form[data-f="learn"]{display:none!important}
